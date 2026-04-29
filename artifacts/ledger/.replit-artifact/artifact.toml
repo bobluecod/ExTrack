@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Ledger"
+version = "1.0.0"
+id = "artifacts/ledger"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 23189
+
+[services.development]
+run = "pnpm --filter @workspace/ledger run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ledger", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/ledger", "run", "serve" ]
+
+[services.env]
+PORT = "23189"
+BASE_PATH = "/"
